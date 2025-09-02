@@ -1,0 +1,35 @@
+@startuml FinancialTrackerERD
+' Define entities
+entity "User" as User {
+    + user_id : UUID
+    --
+    username : String
+    email : String
+    password_hash : String
+    created_at : DateTime
+}
+
+entity "Account" as Account {
+    + account_id : UUID
+    --
+    user_id : UUID
+    account_name : String
+    account_type : String
+    balance : Decimal
+    created_at : DateTime
+}
+
+entity "Transaction" as Transaction {
+    + transaction_id : UUID
+    --
+    account_id : UUID
+    amount : Decimal
+    transaction_type : String
+    description : String
+    transaction_date : DateTime
+}
+
+' Define relationships
+User ||--o{ Account : owns
+Account ||--o{ Transaction : records
+@enduml
